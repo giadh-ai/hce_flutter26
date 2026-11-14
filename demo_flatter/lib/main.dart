@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'TrangHoSo.dart';
-import 'Trang1.dart';
+import 'ListSanpham.dart';
 import 'Trang2.dart';
 import 'Trang4.dart';
 
@@ -13,7 +13,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Ho So Ca Nhan',
+      title: 'Trang chủ',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(primarySwatch: Colors.indigo),
       home: const TrangChu(),
@@ -33,16 +33,21 @@ class _TrangChuState extends State<TrangChu> {
   int selectedIndex = 0;
 
   // Danh sách các màn hình hiển thị trong body
-  final List<Widget> pages = [TrangHoSo(), Trang1(), Trang2(), Trang4()];
+  final List<Widget> pages = [
+    ListSanpham(),
+    TrangHoSo(),
+    Trang2(),
+    Trang4(),
+  ];
 
   // Danh sách tên menu
-  final List<String> menuItems = ['Home', 'Trang1', 'Trang2','Trang 4'];
+  final List<String> menuItems = ['Home', 'Sản phẩm', 'Trang2', 'Trang 4'];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Hồ Sơ Cá Nhân', 
+        title: const Text('Trang chủ', 
         style: TextStyle(fontSize: 40, fontFamily: 'Northwell'),
         ),
         backgroundColor: Colors.indigo,
@@ -68,8 +73,8 @@ class _TrangChuState extends State<TrangChu> {
                 leading: Icon(
                   index == 0
                       ? Icons.home
-                      : index == 1
-                      ? Icons.looks_one
+                      : index == 0
+                      ? Icons.shopping_bag_outlined
                       : Icons.looks_two,
                 ),
                 title: Text(menuItems[index]),
@@ -92,6 +97,52 @@ class _TrangChuState extends State<TrangChu> {
 
       // Nội dung thay đổi theo menu được chọn
       body: pages[selectedIndex],
+
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 64,
+          child: Row(
+            children: List.generate(3, (index) {
+              final pageIndex = index + 1;
+              final isSelected = selectedIndex == pageIndex;
+              final color = isSelected ? Colors.indigo : const Color.fromARGB(255, 196, 56, 56);
+              final labels = ['Sản phẩm', 'Trang 2', 'Trang 4'];
+              final icons = [
+                Icons.shopping_bag_outlined,
+                Icons.looks_two,
+                Icons.looks_3,
+              ];
+
+              return Expanded(
+                child: InkWell(
+                  onTap: () {
+                    setState(() {
+                      selectedIndex = pageIndex;
+                    });
+                  },
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(icons[index], color: color),
+                      const SizedBox(height: 4),
+                      Text(
+                        labels[index],
+                        style: TextStyle(
+                          color: color,
+                          fontWeight: isSelected
+                              ? FontWeight.bold
+                              : FontWeight.normal,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
+          ),
+        ),
+      ),
     );
   }
 }

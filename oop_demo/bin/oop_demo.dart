@@ -1,4 +1,3 @@
-import 'package:oop_demo/oop_demo.dart' as oop_demo;
 
 
 abstract class Boss1 {
