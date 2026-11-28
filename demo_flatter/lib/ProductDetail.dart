@@ -22,6 +22,7 @@ class ProductDetail extends StatelessWidget {
                   product.image!,
                   height: 260,
                   fit: BoxFit.contain,
+                  webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
                   errorBuilder: (context, error, stackTrace) => const SizedBox(
                     height: 260,
                     child: Center(

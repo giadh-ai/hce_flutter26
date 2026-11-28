@@ -182,6 +182,8 @@ class _ProductCard extends StatelessWidget {
                       : Image.network(
                           product.image!,
                           fit: BoxFit.contain,
+                          webHtmlElementStrategy:
+                              WebHtmlElementStrategy.fallback,
                           errorBuilder: (context, error, stackTrace) =>
                               const Icon(
                                 Icons.image_not_supported_outlined,
