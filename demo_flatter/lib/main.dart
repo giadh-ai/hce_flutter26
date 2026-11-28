@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'TrangHoSo.dart';
-import 'ListSanpham.dart';
+import 'ListSanphamSP.dart';
 import 'Trang2.dart';
 import 'Trang4.dart';
 
@@ -34,7 +34,7 @@ class _TrangChuState extends State<TrangChu> {
 
   // Danh sách các màn hình hiển thị trong body
   final List<Widget> pages = [
-    ListSanpham(),
+    ListSanphamSP(),
     TrangHoSo(),
     Trang2(),
     Trang4(),
@@ -47,8 +47,8 @@ class _TrangChuState extends State<TrangChu> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Trang chủ', 
-        style: TextStyle(fontSize: 40, fontFamily: 'Northwell'),
+        title: const Text('Trang chu',
+        style: TextStyle(fontSize: 30, fontFamily: 'Northwell'),
         ),
         backgroundColor: Colors.indigo,
         foregroundColor: Colors.white,
